@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.25em] text-terracotta font-medium;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3
+      text-sm font-medium tracking-wide transition-colors duration-200;
+  }
+  .btn-whatsapp {
+    @apply bg-[#25D366] text-white hover:bg-[#1ebe5a] shadow-lg shadow-[#25D366]/25;
+  }
+  .btn-primary {
+    @apply bg-terracotta text-cream hover:bg-terracotta-dark;
+  }
+  .btn-outline {
+    @apply border border-charcoal/25 text-charcoal hover:bg-charcoal hover:text-cream;
+  }
+  .section-title {
+    @apply font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-charcoal;
+  }
+}
+
+/* WhatsApp glyph used in buttons */
+.wa-icon {
+  width: 1.05em;
+  height: 1.05em;
+}
