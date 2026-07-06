@@ -13,6 +13,8 @@
 
 <div id="preloader"><div class="loader-mark">MA</div></div>
 
+<div class="scroll-progress" id="scrollProgress"></div>
+
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a href="#home" class="logo">Villas <span>Mari Anna</span></a>
@@ -33,13 +35,18 @@
 </header>
 
 <section class="hero" id="home">
-  <div class="hero-media"></div>
+  <div class="hero-media" data-parallax="0.3"></div>
+  <div class="hero-shapes" aria-hidden="true">
+    <span class="shape shape-1"></span>
+    <span class="shape shape-2"></span>
+    <span class="shape shape-3"></span>
+  </div>
   <div class="hero-overlay"></div>
   <div class="container hero-content">
-    <p class="eyebrow">Seaside Retreat &middot; Est. 2014</p>
-    <h1>Villas Mari Anna</h1>
-    <p class="hero-sub">A quiet stretch of coastline, sunlit rooms, and a pool that meets the horizon. Your private villa escape awaits.</p>
-    <div class="hero-actions">
+    <p class="eyebrow hero-anim" style="--d:0.1s">Seaside Retreat &middot; Est. 2014</p>
+    <h1 class="hero-anim" style="--d:0.25s">Villas Mari Anna</h1>
+    <p class="hero-sub hero-anim" style="--d:0.45s">A quiet stretch of coastline, sunlit rooms, and a pool that meets the horizon. Your private villa escape awaits.</p>
+    <div class="hero-actions hero-anim" style="--d:0.6s">
       <a href="#booking" class="btn btn-primary">Check Availability</a>
       <a href="#rooms" class="btn btn-ghost">View Rooms</a>
     </div>
@@ -50,11 +57,11 @@
 <section class="strip">
   <div class="container strip-grid">
     <div class="strip-item">
-      <strong>6</strong>
+      <strong data-count="6">0</strong>
       <span>Elegant Rooms &amp; Suites</span>
     </div>
     <div class="strip-item">
-      <strong>50m</strong>
+      <strong data-count="50" data-suffix="m">0</strong>
       <span>From the Beach</span>
     </div>
     <div class="strip-item">
@@ -62,7 +69,7 @@
       <span>Personal Concierge</span>
     </div>
     <div class="strip-item">
-      <strong>4.9</strong>
+      <strong data-count="4.9" data-decimals="1">0</strong>
       <span>Average Guest Rating</span>
     </div>
   </div>
@@ -202,14 +209,19 @@
     <h2 class="section-title center">Gallery</h2>
   </div>
   <div class="gallery-grid">
-    <div class="gallery-item g-1"></div>
-    <div class="gallery-item g-2"></div>
-    <div class="gallery-item g-3"></div>
-    <div class="gallery-item g-4"></div>
-    <div class="gallery-item g-5"></div>
-    <div class="gallery-item g-6"></div>
+    <button class="gallery-item g-1" aria-label="View image"><span class="gallery-zoom">＋</span></button>
+    <button class="gallery-item g-2" aria-label="View image"><span class="gallery-zoom">＋</span></button>
+    <button class="gallery-item g-3" aria-label="View image"><span class="gallery-zoom">＋</span></button>
+    <button class="gallery-item g-4" aria-label="View image"><span class="gallery-zoom">＋</span></button>
+    <button class="gallery-item g-5" aria-label="View image"><span class="gallery-zoom">＋</span></button>
+    <button class="gallery-item g-6" aria-label="View image"><span class="gallery-zoom">＋</span></button>
   </div>
 </section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <div class="lightbox-panel" id="lightboxPanel"></div>
+</div>
 
 <section class="testimonials">
   <div class="container">
