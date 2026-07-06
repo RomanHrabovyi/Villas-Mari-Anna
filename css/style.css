@@ -810,6 +810,29 @@ section { position: relative; }
 .floating-cta.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
 .floating-cta:hover { background: var(--color-terracotta-dark); transform: translateY(-2px); }
 
+/* ---------- WhatsApp Button ---------- */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 900;
+  background: #25d366;
+  color: #fff;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+  transition: all 0.35s ease;
+}
+.whatsapp-btn:hover {
+  background: #1ebe5d;
+  transform: scale(1.1);
+  box-shadow: 0 8px 28px rgba(37,211,102,0.5);
+}
+
 /* ---------- Reveal Animations (stagger) ---------- */
 .reveal {
   opacity: 0;

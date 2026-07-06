@@ -235,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Booking form submit
+  // Booking form submit → WhatsApp
   const bookingForm = document.getElementById('bookingForm');
   const formSuccess = document.getElementById('formSuccess');
   if (bookingForm) {
@@ -245,9 +245,36 @@ document.addEventListener('DOMContentLoaded', () => {
         bookingForm.reportValidity();
         return;
       }
+
+      const name = document.getElementById('fullName').value;
+      const email = document.getElementById('email').value;
+      const checkinVal = document.getElementById('checkin').value;
+      const checkoutVal = document.getElementById('checkout').value;
+      const guestsVal = document.getElementById('guests').value;
+      const roomVal = document.getElementById('room').value;
+      const msg = document.getElementById('message').value;
+
+      const text = [
+        `*New Booking Request*`,
+        ``,
+        `*Name:* ${name}`,
+        `*Email:* ${email}`,
+        `*Check-in:* ${checkinVal}`,
+        `*Check-out:* ${checkoutVal}`,
+        `*Guests:* ${guestsVal}`,
+        `*Room:* ${roomVal}`,
+        msg ? `*Message:* ${msg}` : '',
+      ].filter(Boolean).join('\n');
+
+      const phone = '355684621747';
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
       formSuccess.hidden = false;
       formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      bookingForm.reset();
+
+      setTimeout(() => {
+        window.open(url, '_blank');
+      }, 600);
     });
   }
 
