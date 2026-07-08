@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', () => {
         msg ? `*Message:* ${msg}` : '',
       ].filter(Boolean).join('\n');
 
-      const phone = '380636978010';
+      const phone = '355684621747';
       const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
       formSuccess.hidden = false;
