@@ -155,6 +155,62 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // 3D Ocean waves
+  if (!prefersReducedMotion) {
+    const waveCanvas = document.getElementById('heroWaves');
+    if (waveCanvas) {
+      const wCtx = waveCanvas.getContext('2d');
+      let wW, wH;
+      const waveResize = () => {
+        wW = waveCanvas.width = waveCanvas.offsetWidth;
+        wH = waveCanvas.height = waveCanvas.offsetHeight;
+      };
+      waveResize();
+      window.addEventListener('resize', waveResize);
+
+      const waves = [
+        { a: 35, f: 0.008, s: 0.025, p: 0,   y: 0.35, color: 'rgba(31, 74, 72, 0.4)' },
+        { a: 25, f: 0.012, s: 0.03,  p: 2,   y: 0.45, color: 'rgba(44, 100, 97, 0.3)' },
+        { a: 18, f: 0.018, s: 0.04,  p: 4,   y: 0.55, color: 'rgba(211, 162, 86, 0.15)' },
+        { a: 30, f: 0.006, s: 0.015, p: 1,   y: 0.25, color: 'rgba(13, 33, 31, 0.35)' },
+        { a: 12, f: 0.025, s: 0.05,  p: 3,   y: 0.65, color: 'rgba(31, 74, 72, 0.2)' },
+      ];
+
+      let mouseX = 0.5;
+      waveCanvas.parentElement.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX / wW;
+      });
+
+      const drawWaves = () => {
+        wCtx.clearRect(0, 0, wW, wH);
+
+        waves.forEach(wave => {
+          wave.p += wave.s;
+          wCtx.beginPath();
+          wCtx.moveTo(0, wH);
+
+          for (let x = 0; x <= wW; x += 3) {
+            const distFromMouse = Math.abs(x / wW - mouseX);
+            const mouseInfluence = 1 + (1 - distFromMouse) * 0.3;
+            const y = wH * wave.y +
+              Math.sin(x * wave.f + wave.p) * wave.a * mouseInfluence +
+              Math.sin(x * wave.f * 0.5 + wave.p * 1.3) * wave.a * 0.4 +
+              Math.cos(x * wave.f * 0.3 + wave.p * 0.7) * wave.a * 0.2;
+            wCtx.lineTo(x, y);
+          }
+
+          wCtx.lineTo(wW, wH);
+          wCtx.closePath();
+          wCtx.fillStyle = wave.color;
+          wCtx.fill();
+        });
+
+        requestAnimationFrame(drawWaves);
+      };
+      drawWaves();
+    }
+  }
+
   // Parallax hero on scroll
   if (!prefersReducedMotion) {
     const heroContent = document.querySelector('.hero-content');
@@ -187,17 +243,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Tilt cards
+  // 3D Tilt cards (rooms, amenities, testimonials)
   if (!prefersReducedMotion && window.innerWidth > 768) {
-    document.querySelectorAll('.tilt-card').forEach(card => {
+    document.querySelectorAll('.tilt-card, .amenity, .testimonial, .contact-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-10px) scale(1.01)`;
+        const tiltX = -y * 12;
+        const tiltY = x * 12;
+        card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(10px) scale(1.02)`;
+        const shine = `radial-gradient(circle at ${(x + 0.5) * 100}% ${(y + 0.5) * 100}%, rgba(255,255,255,0.12), transparent 60%)`;
+        card.style.backgroundImage = shine;
       });
       card.addEventListener('mouseleave', () => {
         card.style.transform = '';
+        card.style.backgroundImage = '';
       });
     });
   }

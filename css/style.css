@@ -291,6 +291,17 @@ section { position: relative; }
   pointer-events: none;
 }
 
+.hero-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
 .hero-overlay {
   position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(10,20,19,0.35) 0%, rgba(10,20,19,0.55) 100%);
@@ -401,13 +412,16 @@ section { position: relative; }
   position: relative;
   height: 480px;
 }
+.about-media {
+  perspective: 1000px;
+}
 .about-image {
   position: absolute;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
   transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
-.about-image:hover { transform: scale(1.03); }
+.about-image:hover { transform: scale(1.03) rotateY(5deg); }
 .img-a {
   width: 78%;
   height: 82%;
@@ -450,6 +464,7 @@ section { position: relative; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 30px;
+  perspective: 1200px;
 }
 .room-card {
   background: var(--color-cream);
@@ -538,6 +553,7 @@ section { position: relative; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 34px;
+  perspective: 1000px;
 }
 .amenity {
   text-align: center;
@@ -547,6 +563,7 @@ section { position: relative; }
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   position: relative;
   overflow: hidden;
+  transform-style: preserve-3d;
 }
 .amenity::before {
   content: "";
@@ -637,6 +654,7 @@ section { position: relative; }
   grid-template-columns: repeat(3, 1fr);
   gap: 30px;
   margin-top: 50px;
+  perspective: 1000px;
 }
 .testimonial {
   background: rgba(255,255,255,0.06);
@@ -644,11 +662,12 @@ section { position: relative; }
   border-radius: var(--radius-md);
   padding: 32px 28px;
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 .testimonial:hover {
   background: rgba(255,255,255,0.1);
   border-color: rgba(211,162,86,0.3);
-  transform: translateY(-6px);
 }
 .testimonial-stars {
   display: flex;
